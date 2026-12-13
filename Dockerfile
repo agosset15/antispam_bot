@@ -25,5 +25,8 @@ RUN poetry install -n --only main --no-root
 
 ADD . /app/
 
+# Trust and strike counters (ANTISPAM_DB) survive restarts here.
+VOLUME /app/data
+
 # run app
 CMD ["python", "__main__.py"]
