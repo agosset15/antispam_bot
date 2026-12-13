@@ -24,5 +24,8 @@ ADD . /app/
 # Trust and strike counters (ANTISPAM_DB) survive restarts here.
 VOLUME /app/data
 
+# Webhook server (WEBHOOK_PORT).
+EXPOSE 8080
+
 # run app
 CMD ["python", "__main__.py"]

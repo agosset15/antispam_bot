@@ -40,6 +40,16 @@ class Settings:
     dslab_decisions_url: str = "https://api.dslab.tech/v1/decisions"
     dslab_decisions_model: str = "gemini-decision-1"
     dslab_timeout: float = 15.0
+    bot_api_url: str = ""                     # own Bot API server; empty = api.telegram.org
+    webhook_url: str = ""                     # public base URL; empty = long polling
+    webhook_path: str = "/webhook"
+    webhook_secret: str = ""                  # empty = a random one on every start
+    webhook_host: str = "0.0.0.0"             # where the webhook server listens
+    webhook_port: int = 8080
+
+    @property
+    def webhook_full_url(self) -> str:
+        return self.webhook_url.rstrip("/") + self.webhook_path
 
 
 def load_settings() -> Settings:
@@ -58,4 +68,10 @@ def load_settings() -> Settings:
         dslab_decisions_url=os.getenv("DSLAB_DECISIONS_URL", "https://api.dslab.tech/v1/decisions"),
         dslab_decisions_model=os.getenv("DSLAB_DECISIONS_MODEL", "gemini-decision-1"),
         dslab_timeout=float(os.getenv("DSLAB_TIMEOUT", "15")),
+        bot_api_url=os.getenv("BOT_API_URL", "").rstrip("/"),
+        webhook_url=os.getenv("WEBHOOK_URL", ""),
+        webhook_path="/" + os.getenv("WEBHOOK_PATH", "/webhook").strip("/"),
+        webhook_secret=os.getenv("WEBHOOK_SECRET", ""),
+        webhook_host=os.getenv("WEBHOOK_HOST", "0.0.0.0"),
+        webhook_port=int(os.getenv("WEBHOOK_PORT", "8080")),
     )

@@ -27,6 +27,18 @@ copy `.env.example` to `.env`, fill in `BOT_TOKEN`, and run `uv run __main__.py`
 Trust and strike counters live in SQLite at `ANTISPAM_DB` (`data/antispam.sqlite3`); in Docker
 mount a volume at `/app/data` so a restart keeps them.
 
+## Bot API server and webhooks
+
+- **`BOT_API_URL`** points the bot at your own [Bot API server](https://github.com/tdlib/telegram-bot-api)
+  (e.g. `http://telegram-bot-api:8081`) instead of `api.telegram.org`.
+- **`WEBHOOK_URL`** switches from long polling to a webhook. The bot listens on
+  `WEBHOOK_HOST:WEBHOOK_PORT` (`0.0.0.0:8080`) at `WEBHOOK_PATH` (`/webhook`) and on start
+  registers `WEBHOOK_URL` + `WEBHOOK_PATH` with Telegram. Requests are checked against
+  `WEBHOOK_SECRET`; left empty, a random secret is set on every start. With the official API the URL
+  must be HTTPS on port 443, 80, 88 or 8443 (put a reverse proxy in front); a local Bot API server
+  started with `--local` also accepts plain HTTP on any port, e.g. `http://antispam-bot:8080`.
+- Without `WEBHOOK_URL` the bot polls, and drops any webhook left from an earlier run first.
+
 ## Tests
 
     python -m unittest discover -s tests -t .
