@@ -26,4 +26,4 @@ RUN poetry install -n --only main --no-root
 ADD . /app/
 
 # run app
-CMD ["python", "__main__"]
+CMD ["python", "__main__.py"]
