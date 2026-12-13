@@ -1,15 +1,13 @@
-[tool.poetry]
+[project]
 name = "antispambot"
 version = "0.1.0"
 description = ""
-authors = ["agosset15 <ag@agosset.ru>"]
+authors = [{ name = "agosset15", email = "ag@agosset.ru" }]
 readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "aiogram>=3.34.0,<4",
+]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-aiogram = "3.17.0"
-
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[tool.uv]
+package = false

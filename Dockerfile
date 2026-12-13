@@ -1,27 +1,23 @@
-FROM python:3.11-slim-bullseye as production
+FROM python:3.14-slim AS production
 LABEL maintainer="agosset15 <ag15@ag15.ru>" \
       description="AntiSpam Telegram Bot"
 
-ENV PYTHONPATH "${PYTHONPATH}:/app"
-ENV PATH "/app/scripts:${PATH}"
+ENV PYTHONPATH="${PYTHONPATH}:/app"
+ENV PATH="/opt/venv/bin:/app/scripts:${PATH}"
 ENV TZ="Europe/Moscow"
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never
 
 WORKDIR /app
 
-# Install Poetry
-RUN set +x \
- && apt update \
- && apt upgrade -y \
- && apt install -y curl gcc build-essential \
- && curl -sSL https://install.python-poetry.org | POETRY_HOME=/opt/poetry python -\
- && cd /usr/local/bin \
- && ln -s /opt/poetry/bin/poetry \
- && poetry config virtualenvs.create false \
- && rm -rf /var/lib/apt/lists/*
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 
 # Add code & install dependencies
-COPY pyproject.toml poetry.lock /app/
-RUN poetry install -n --only main --no-root
+COPY pyproject.toml uv.lock .python-version /app/
+RUN uv sync --locked --no-dev
 
 ADD . /app/
 

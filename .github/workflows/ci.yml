@@ -17,19 +17,16 @@ jobs:
       - name: 🧾 Checkout Repository
         uses: actions/checkout@v4
 
-      - name: 🐍 Set Up Python
-        uses: actions/setup-python@v5
+      - name: 🐍 Set Up uv
+        uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.11"
+          enable-cache: true
 
       - name: 📦 Install Dependencies
-        run: |
-          pipx install poetry
-          poetry config virtualenvs.create false
-          poetry install -n --no-root
+        run: uv sync --locked
 
       - name: ✅ Run Unit Tests
-        run: python -m unittest discover -s tests -t . -v
+        run: uv run python -m unittest discover -s tests -t . -v
 
   docker-build:
     name: 🏗️ Build and Push Docker Image

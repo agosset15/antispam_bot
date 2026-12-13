@@ -4,7 +4,7 @@ A Telegram bot that deletes spam in groups. The spam filtering is ported from
 [Priler/samurai](https://github.com/Priler/samurai) (none of its other features).
 
 Make the bot an admin of the group with the **Delete messages** and **Ban users** rights,
-copy `.env.example` to `.env`, fill in `BOT_TOKEN`, and run `python __main__.py`.
+copy `.env.example` to `.env`, fill in `BOT_TOKEN`, and run `uv run __main__.py` (uv installs Python 3.14 and the dependencies on first run).
 
 ## How it decides
 
