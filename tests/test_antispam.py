@@ -189,6 +189,7 @@ class ProbabilityTest(unittest.TestCase):
         p = antispam.spam_probability
         self.assertEqual(p(0.9), 0.9)
         self.assertEqual(p(1), 1.0)
+        self.assertEqual(p({"type": "noul", "noul": 0.06918589436161192}), 0.06918589436161192)
         self.assertEqual(p({"probability": 0.3, "confidence": 0.9}), 0.3)
         self.assertEqual(p({"yes": 0.6}), 0.6)
         for bad in (None, True, "spam", 1.5, -0.1, {"answer": "yes"}, [0.9]):
@@ -216,7 +217,7 @@ class DecisionsApiTest(unittest.IsolatedAsyncioTestCase):
         async def decisions(request):
             seen["auth"] = request.headers.get("Authorization")
             seen["body"] = await request.json()
-            return web.json_response({"answers": {"spam": {"probability": 0.91}}})
+            return web.json_response({"answers": {"spam": {"type": "noul", "noul": 0.91}}})
 
         await self.serve(decisions)
         self.assertTrue(await antispam._model_says_spam("Заработок 500$ в день"))
